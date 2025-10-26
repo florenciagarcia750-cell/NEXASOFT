@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cursos.Net - Nexa Soft</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fondo">
+
+  <!-- PANTALLA INICIAL -->
+  <div id="pantalla-inicial" class="pantalla activa">
+    <h1 class="titulo-principal">BIENVENIDOS A CURSOS.NET</h1>
+    <div class="botones-inicio">
+      <button onclick="mostrarPantalla('alumnos')">Alumnos</button>
+      <button onclick="mostrarPantalla('cursos')">Cursos</button>
+      <button onclick="mostrarPantalla('directivos')">Acceso Directivos</button>
+    </div>
+    <footer>
+      <p>📞 11-5555-5555 | ✉️ contacto@cursos.net | 📍 Av. Siempre Viva 123, Buenos Aires</p>
+      <p>Desarrollado por <strong>Nexa Soft</strong></p>
+    </footer>
+  </div>
+
+  <!-- LOGIN ALUMNOS -->
+  <div id="pantalla-alumnos" class="pantalla">
+    <div class="login-container">
+      <h2>Ingreso de Alumnos</h2>
+      <input type="text" id="usuarioAlumno" placeholder="Usuario">
+      <input type="password" id="claveAlumno" placeholder="Contraseña">
+      <button onclick="loginAlumno()">Ingresar</button>
+      <button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA ALUMNO LOGUEADO -->
+  <div id="pantalla-alumno-logged" class="pantalla">
+    <h2>Bienvenido a tu plataforma</h2>
+    <div class="curso-ficticio">
+      <h3>Curso en progreso: Desarrollo Web Básico</h3>
+      <p>Estado: En curso | Próxima clase: 25/10/2025</p>
+    </div>
+    <button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+  </div>
+
+  <!-- LOGIN DIRECTIVOS -->
+  <div id="pantalla-directivos" class="pantalla">
+    <div class="login-container">
+      <h2>Acceso Directivos</h2>
+      <input type="text" id="usuarioDirectivo" placeholder="Usuario">
+      <input type="password" id="claveDirectivo" placeholder="Contraseña">
+      <button onclick="loginDirectivo()">Ingresar</button>
+      <button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA DIRECTIVOS LOGUEADO -->
+  <div id="pantalla-directivo-logged" class="pantalla">
+    <h2>Panel de Directivos</h2>
+
+    <!-- Tomar asistencia -->
+    <div class="panel-section">
+      <h3>Tomar asistencia</h3>
+      <input type="text" placeholder="Nombre del alumno">
+      <select>
+        <option value="">Presente / Ausente</option>
+        <option>Presente</option>
+        <option>Ausente</option>
+      </select>
+      <button>Guardar asistencia</button>
+    </div>
+
+    <!-- Registro de alumnos -->
+    <div class="panel-section">
+      <h3>Registro de inscripciones</h3>
+      <input type="text" placeholder="Nombre alumno">
+      <input type="text" placeholder="DNI">
+      <input type="email" placeholder="Correo">
+      <input type="text" placeholder="Curso">
+      <button>Registrar alumno</button>
+    </div>
+
+    <!-- Control de pagos -->
+    <div class="panel-section">
+      <h3>Gestión de pagos</h3>
+      <input type="text" placeholder="Alumno">
+      <input type="text" placeholder="Monto">
+      <select>
+        <option value="">Tipo de pago</option>
+        <option>Online</option>
+        <option>Presencial</option>
+      </select>
+      <button>Registrar pago</button>
+    </div>
+
+    <!-- Reportes -->
+    <div class="panel-section">
+      <h3>Reportes de avance</h3>
+      <textarea rows="3" placeholder="Escribir notas o estadísticas"></textarea>
+      <button>Guardar reporte</button>
+    </div>
+
+    <!-- Comunicación interna -->
+    <div class="panel-section">
+      <h3>Comunicación interna</h3>
+      <input type="text" placeholder="Asunto">
+      <textarea rows="2" placeholder="Mensaje a docentes/alumnos"></textarea>
+      <button>Enviar</button>
+    </div>
+
+    <button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+  </div>
+
+  <!-- PANTALLA CURSOS -->
+  <div id="pantalla-cursos" class="pantalla">
+    <h2 class="titulo-secundario">Nuestros Cursos</h2>
+
+    <div class="contenedor-cursos">
+      <div class="curso">
+        <img src="img/curso1.png" alt="HTML">
+        <div>
+          <h3>Desarrollo Web con HTML y CSS</h3>
+          <p>Duración: 2 meses - Aprende a crear páginas web modernas usando HTML para la estructura y CSS para el diseño. Incluye etiquetas, listas, formularios, estilos, flexbox y maquetación básica.</p>
+          <button onclick="mostrarDetalle('HTML y CSS', 'Aprende a crear sitios desde cero', '2 meses', '$25.000', 'Online y presencial')">Más información</button>
+        </div>
+      </div>
+
+      <div class="curso">
+        <img src="img/curso2.png" alt="JS">
+        <div>
+          <h3>JavaScript desde Cero</h3>
+          <p>Duración: 2 meses - Aprende a programar páginas web dinámicas usando JavaScript. Incluye variables, funciones, eventos, manipulación del DOM y creación de pequeños proyectos interactivos.</p>
+          <button onclick="mostrarDetalle('JavaScript desde Cero', 'Aprende lógica y eventos dinámicos', '2 meses', '$30.000', 'Online y presencial')">Más información</button>
+        </div>
+      </div>
+
+      <div class="curso">
+        <img src="img/curso3.png" alt="BD">
+        <div>
+          <h3>Bases de Datos SQLite</h3>
+          <p>Duración: 1 mes - Aprende a crear y gestionar bases de datos ligeras con SQLite. Incluye creación de tablas, consultas, inserciones, actualizaciones y manejo de datos para proyectos web o aplicaciones.</p>
+          <button onclick="mostrarDetalle('Bases de Datos SQLite', 'Aprende gestión de datos simple', '1 mes', '$18.000', 'Online')">Más información</button>
+        </div>
+      </div>
+
+      <div class="curso">
+        <img src="img/curso4.png" alt="Python">
+        <div>
+          <h3>Programación en Python</h3>
+          <p>Duración: 3 meses - Aprende los fundamentos de Python, incluyendo variables, estructuras de control, funciones, listas y diccionarios. Ideal para desarrollar proyectos y automatizaciones básicas.</p>
+          <button onclick="mostrarDetalle('Programación en Python', 'Aprende programación estructurada y moderna', '3 meses', '$40.000', 'Presencial')">Más información</button>
+        </div>
+      </div>
+
+      <div class="curso">
+        <img src="img/curso5.png" alt="React">
+        <div>
+          <h3>React para Principiantes</h3>
+          <p>Duración: 2 meses - Crea interfaces modernas. Introducción al desarrollo de interfaces interactivas con React. Aprende componentes, props, estados y cómo crear aplicaciones web dinámicas desde cero.</p>
+          <button onclick="mostrarDetalle('React para Principiantes', 'Interfaces dinámicas con componentes', '2 meses', '$35.000', 'Online')">Más información</button>
+        </div>
+      </div>
+
+      <div class="curso">
+        <img src="img/curso6.png" alt="Java">
+        <div>
+          <h3>Programación Java Básica</h3>
+          <p>Duración: 3 meses - Fundamentos de Java. Aprende los fundamentos de Java, incluyendo variables, estructuras de control, clases y objetos. Ideal para iniciarte en la programación orientada a objetos y desarrollar aplicaciones simples</p>
+          <button onclick="mostrarDetalle('Programación Java Básica', 'Aprende a usar Java desde cero', '3 meses', '$45.000', 'Presencial')">Más información</button>
+        </div>
+      </div>
+    </div>
+    <button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+  </div>
+
+  <!-- DETALLE DE CURSO -->
+  <div id="pantalla-detalle" class="pantalla">
+    <div class="detalle-curso">
+      <h2 id="nombreCurso"></h2>
+      <p id="descripcionCurso"></p>
+      <p><strong>Duración:</strong> <span id="duracionCurso"></span></p>
+      <p><strong>Precio:</strong> <span id="precioCurso"></span></p>
+      <p><strong>Modalidad:</strong> <span id="modalidadCurso"></span></p>
+      <button onclick="mostrarPantalla('inscripcion')">Inscribirse aquí</button>
+      <button class="volver" onclick="mostrarPantalla('cursos')">⬅ Volver a cursos</button>
+    </div>
+  </div>
+
+  <!-- FORMULARIO INSCRIPCIÓN -->
+  <div id="pantalla-inscripcion" class="pantalla">
+    <div class="formulario">
+      <h2>Formulario de Inscripción</h2>
+      <input type="text" id="nombre" placeholder="Nombre completo">
+      <input type="text" id="dni" placeholder="DNI">
+      <input type="email" id="correo" placeholder="Correo electrónico">
+      <input type="date" id="fechaNacimiento">
+      <select id="forma">
+        <option value="">Modalidad</option>
+        <option>Online</option>
+        <option>Presencial</option>
+      </select>
+      <button onclick="enviarInscripcion()">Inscribirse</button>
+      <button class="volver" onclick="mostrarPantalla('cursos')">⬅ Volver</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

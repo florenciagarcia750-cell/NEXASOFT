@@ -1,0 +1,208 @@
+/* BODY Y FONDO GENERAL */
+body {
+  background-image: url('img/fondo.jpg'); /* tu imagen de fondo */
+  background-size: cover;      /* ocupa toda la pantalla */
+  background-position: center; /* centra la imagen */
+  background-repeat: no-repeat;/* no se repite */
+  background-attachment: fixed;/* queda fijo al hacer scroll */
+  height: 100vh;               /* 100% de la altura de la ventana */
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: #003366;
+  text-align: center;
+}
+
+/* Pantallas */
+.pantalla {
+  display: none;
+  padding: 40px;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+/* Títulos */
+.titulo-principal {
+  margin-top: 80px;
+  font-size: 40px;
+  color: #007BFF;
+  text-shadow: 2px 2px white;
+}
+
+.titulo-secundario {
+  margin-top: 30px;
+  font-size: 32px;
+  color: #0056b3;
+  text-shadow: 1px 1px white;
+}
+
+/* Botones */
+button {
+  background-color: #007BFF;
+  color: white;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.volver {
+  background-color: #e0e0e0;
+  color: #003366;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 100px;
+  color: white;
+  background-color: rgba(0, 51, 102, 0.7);
+  padding: 20px;
+}
+
+/* LOGIN */
+.login-container {
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  margin: 100px auto;
+  width: 320px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #007BFF;
+}
+
+.login-container input {
+  width: 90%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #007BFF;
+}
+
+/* Cursos */
+.contenedor-cursos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.curso {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.9);
+  margin: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  width: 70%;
+  box-shadow: 0 0 10px #007BFF;
+}
+
+.curso img {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  margin-right: 20px;
+}
+
+.curso button {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Detalle curso */
+.detalle-curso {
+  background: rgba(255,255,255,0.95);
+  width: 400px;
+  margin: 100px auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #007BFF;
+  text-align: left;
+}
+
+.detalle-curso h2 {
+  color: #0056b3;
+  margin-bottom: 15px;
+}
+
+/* Formulario inscripción */
+.formulario {
+  background: rgba(255,255,255,0.95);
+  width: 350px;
+  margin: 80px auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #007BFF;
+}
+
+.formulario input, .formulario select {
+  width: 90%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #007BFF;
+}
+
+/* Alumno logueado */
+#pantalla-alumno-logged {
+  background: rgba(255,255,255,0.9);
+  margin: 80px auto;
+  width: 400px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #007BFF;
+}
+
+.curso-ficticio {
+  background: #e0f0ff;
+  border: 2px solid #007BFF;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+/* Directivo logueado */
+#pantalla-directivo-logged {
+  background: #e6f2ff;
+  width: 750px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #007BFF;
+  text-align: left;
+}
+
+.panel-section {
+  background: #ffffff;
+  border: 2px solid #007BFF;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+}
+
+.panel-section h3 {
+  color: #0056b3;
+  margin-bottom: 10px;
+}
+
+.panel-section input, .panel-section select, .panel-section textarea {
+  width: 95%;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #007BFF;
+}
+
+.panel-section button {
+  margin-top: 10px;
+}
